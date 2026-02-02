@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Valentine 💕</title>
+
+    <style>
+        body {
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            width: 320px;
+        }
+
+        h1 {
+            color: #ff4d6d;
+        }
+
+        button {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        #noBtn {
+            background: #ccc;
+            color: black;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-size: 18px;
+            color: #ff4d6d;
+            min-height: 24px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>💖 Happy Valentine’s Day 💖</h1>
+        <p>You make my world brighter every day 🌸</p>
+        <p>Will you be my Valentine? 💌</p>
+
+        <button onclick="showLove()">Yes 💘</button>
+        <button id="noBtn" onmouseover="tease()">No 😏</button>
+
+        <p id="message"></p>
+    </div>
+
+    <script>
+        let teaseTexts = [
+            "Aww come on 😌",
+            "Don’t break my heart 💔",
+            "Playing hard to get? 😏",
+            "I know you want to say YES 😉",
+            "My heart already chose you ❤️"
+        ];
+
+        function showLove() {
+            document.getElementById("message").innerText =
+            "Yay! You just made my heart smile ❤️💫";
+        }
+
+        function tease() {
+            let msg = teaseTexts[Math.floor(Math.random() * teaseTexts.length)];
+            document.getElementById("message").innerText = msg;
+
+            let btn = document.getElementById("noBtn");
+            let x = Math.random() * 200 - 100;
+            let y = Math.random() * 200 - 100;
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+    </script>
+
+</body>
+</html>
